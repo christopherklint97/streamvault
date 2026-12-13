@@ -75,7 +75,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.11.1
           cache: npm
@@ -246,7 +246,7 @@ jobs:
         run: |
           docker run --rm --cpus=1 --memory=768m --pids-limit=256 streamvault-ci:arm64 /usr/bin/python3 scripts/smoke-native-media.py
           docker run --rm -e STREAMVAULT_ASSERT_PRODUCTION=1 streamvault-ci:arm64 node scripts/smoke-runtime.mjs
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.11.1
       - name: Clean non-root ARM64 application boot
