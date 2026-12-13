@@ -21,15 +21,16 @@ describe('frontend compiler and runtime dependency split', () => {
     expect(require('typescript').version).toBe('6.0.3');
     const compatPackage = require('typescript/package.json');
     expect(Object.keys(compatPackage.bin)).toEqual(['tsc6']);
-    const parserRequire = createRequire(require.resolve('@typescript-eslint/typescript-estree'));
-    expect(parserRequire.resolve('typescript')).toBe(require.resolve('typescript'));
+    const parserRequire = createRequire(require.resolve('@typescript-eslint/parser'));
+    const estreeRequire = createRequire(parserRequire.resolve('@typescript-eslint/typescript-estree'));
+    expect(estreeRequire.resolve('typescript')).toBe(require.resolve('typescript'));
   });
 
   it('ships Preact 11 and retains React only as development peer/type support', () => {
-    expect(manifest.dependencies.preact).toBe('11.0.1');
+    expect(manifest.dependencies.preact).toBe('11.2.0');
     expect(manifest.dependencies).not.toHaveProperty('react');
     expect(manifest.dependencies).not.toHaveProperty('react-dom');
-    expect(manifest.devDependencies.react).toBe('19.3.0');
-    expect(manifest.devDependencies['react-dom']).toBe('19.3.0');
+    expect(manifest.devDependencies.react).toBe('19.3.1');
+    expect(manifest.devDependencies['react-dom']).toBe('19.3.1');
   });
 });
