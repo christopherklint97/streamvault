@@ -54,9 +54,9 @@ are not in the image.
 The image is based on `node:26.15.0-trixie-slim` (Debian 13). The packages in
 `build/media/runtime-packages.txt` and their dependencies, including the shared
 libraries FFmpeg links to, come from the Debian snapshot in
-`build/media/debian.env` (`20261009T000000Z`:
-`snapshot.debian.org/archive/debian/20261009T000000Z/` and
-`.../debian-security/20261009T000000Z/`). GPL-licensed libraries among them
+`build/media/debian.env` (`20261210T000000Z`:
+`snapshot.debian.org/archive/debian/20261210T000000Z/` and
+`.../debian-security/20261210T000000Z/`). GPL-licensed libraries among them
 include **libx264** (`libx264-164`, GPL-2.0-or-later) and **libx265**
 (`libx265-215`, GPL-2.0-or-later); others are under the LGPL (for example
 GnuTLS, LAME, libsoxr, zvbi, FriBidi, GLib). The full list of installed packages
