@@ -51,12 +51,12 @@ are not in the image.
 
 ## Debian packages
 
-The image is based on `node:26.11.1-trixie-slim` (Debian 13). The packages in
+The image is based on `node:26.15.0-trixie-slim` (Debian 13). The packages in
 `build/media/runtime-packages.txt` and their dependencies, including the shared
 libraries FFmpeg links to, come from the Debian snapshot in
-`build/media/debian.env` (`20261009T000000Z`:
-`snapshot.debian.org/archive/debian/20261009T000000Z/` and
-`.../debian-security/20261009T000000Z/`). GPL-licensed libraries among them
+`build/media/debian.env` (`20261210T000000Z`:
+`snapshot.debian.org/archive/debian/20261210T000000Z/` and
+`.../debian-security/20261210T000000Z/`). GPL-licensed libraries among them
 include **libx264** (`libx264-164`, GPL-2.0-or-later) and **libx265**
 (`libx265-215`, GPL-2.0-or-later); others are under the LGPL (for example
 GnuTLS, LAME, libsoxr, zvbi, FriBidi, GLib). The full list of installed packages
@@ -70,7 +70,7 @@ fetched from the same snapshot by `apt-get source`. `debian-packages.tsv` in the
 bundle lists every added package per architecture with its source package and
 the GPL-family licenses found; `debian-sources.txt` lists the source packages
 included.
-Packages that already come with the `node:26.11.1-trixie-slim` base image
+Packages that already come with the `node:26.15.0-trixie-slim` base image
 (Debian's base system, such as `libc6` and `bash`) are not repackaged in the
 bundle; `/opt/media/evidence/runtime-packages.tsv` names their versions, and
 their Debian source packages are on snapshot.debian.org.
@@ -79,7 +79,7 @@ their Debian source packages are on snapshot.debian.org.
 
 | Component | License | Where |
 | --- | --- | --- |
-| Node.js 26.11.1 (base image) | MIT, with bundled third-party licenses | <https://github.com/nodejs/node/blob/v26.11.1/LICENSE> |
+| Node.js 26.15.0 (base image) | MIT, with bundled third-party licenses | <https://github.com/nodejs/node/blob/v26.15.0/LICENSE> |
 | Server dependencies (`express`, `better-sqlite3` incl. SQLite, `cors`, `undici` and their dependencies) | MIT and other permissive licenses (SQLite is public domain) | `/app/node_modules/*/` in the image, each with its own license file; versions in `server/package-lock.json` |
 | Frontend bundle (`preact`, `zustand`, `hls.js`, `mpegts.js` and their dependencies) | MIT, Apache-2.0 (`hls.js`, `mpegts.js`) | `/usr/share/doc/streamvault/licenses/frontend/`; versions in `package-lock.json` |
 
