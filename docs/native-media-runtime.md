@@ -1,6 +1,6 @@
 # Native media runtime
 
-The Docker image builds upstream **FFmpeg 9.0.2**, **PyAV 19.0.1**, and
+The Docker image builds upstream **FFmpeg 9.0.3**, **PyAV 19.1.0**, and
 **Comskip `a140b6ac8bc8f596729e9052819affc779c3b377`** in a disposable native
 build stage. `/usr/bin/python3` remains the live packet worker's entry point.
 PyAV is built from source against the exact `/opt/media` FFmpeg libraries used
@@ -22,7 +22,7 @@ into the non-root runtime.
   `FCF986EA15E6E293A5644F10B4322F04D67658D8` on **every uncached source fetch**.
 - FFmpeg sources/signature originate from `https://ffmpeg.org/releases/` and the
   key from `https://ffmpeg.org/ffmpeg-devel.asc`. PyAV's source hash is the PyPI
-  `av/19.0.1` release metadata hash. Comskip's archive is pinned to its upstream
+  `av/19.1.0` release metadata hash. Comskip's archive is pinned to its upstream
   GitHub commit, not a moving branch. Its upstream HEAD was still this revision
   when checked on 2026-10-09; there is no newer upstream commit to claim.
 - `build/media/python-build-requirements.txt` pins and hashes source-wheel build
