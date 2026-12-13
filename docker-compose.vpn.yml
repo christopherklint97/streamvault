@@ -7,7 +7,7 @@
 # recording, and redirect traffic leave through the VPN tunnel.
 services:
   vpn:
-    image: qmcgaw/gluetun:v3.41.1
+    image: qmcgaw/gluetun:v3.41.3
     container_name: streamvault-vpn
     cap_add:
       - NET_ADMIN
