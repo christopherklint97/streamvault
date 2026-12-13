@@ -32,9 +32,9 @@ def check(name, fn):
 def versions():
     for tool in ('ffmpeg', 'ffprobe'):
         text = run(tool, '-version')
-        assert re.search(rf'^{tool} version 9\.0\.2(?:\s|$)', text), text.splitlines()[0]
+        assert re.search(rf'^{tool} version 9\.0\.3(?:\s|$)', text), text.splitlines()[0]
     import av
-    assert av.__version__ == '19.0.1', av.__version__
+    assert av.__version__ == '19.1.0', av.__version__
     for name, major in EXPECTED.items():
         version = av.library_versions[name]
         assert version[0] == major, f'{name}: {version}, expected ABI {major}'
@@ -49,7 +49,7 @@ def versions():
     assert all(p.startswith('/opt/media/lib/') for p in loaded), loaded
     assert not any('.libs/' in line or 'av.libs/' in line for line in maps.splitlines()), 'bundled FFmpeg libraries'
     manifest = json.loads(Path('/opt/media/manifest.json').read_text())
-    assert manifest['ffmpeg'] == '9.0.2' and manifest['pyav'] == '19.0.1', manifest
+    assert manifest['ffmpeg'] == '9.0.3' and manifest['pyav'] == '19.1.0', manifest
     assert manifest['comskip_revision'] == COMSKIP_REV, manifest
     assert os.environ.get('COMSKIP_REVISION') == COMSKIP_REV, 'Comskip detector metadata differs from build'
     return {'pyav': av.__version__, 'libraries': av.library_versions, 'loaded': loaded, 'manifest': manifest}

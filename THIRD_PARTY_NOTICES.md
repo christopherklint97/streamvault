@@ -32,9 +32,9 @@ FFmpeg tarball is also checked against its upstream OpenPGP signature.
 
 | Component | Version | License | Source |
 | --- | --- | --- | --- |
-| FFmpeg (`ffmpeg`, `ffprobe`, `libav*`) | 9.0.2 | **GPL-2.0-or-later** for this build (`--enable-gpl`, linked with x264 and x265); FFmpeg itself is LGPL-2.1-or-later | <https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz> (SHA-256 `8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e`, signed by `FCF986EA15E6E293A5644F10B4322F04D67658D8`) |
+| FFmpeg (`ffmpeg`, `ffprobe`, `libav*`) | 9.0.3 | **GPL-2.0-or-later** for this build (`--enable-gpl`, linked with x264 and x265); FFmpeg itself is LGPL-2.1-or-later | <https://ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz> (SHA-256 `ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da`, signed by `FCF986EA15E6E293A5644F10B4322F04D67658D8`) |
 | Comskip | commit `a140b6ac8bc8f596729e9052819affc779c3b377`, **modified** | **GPL-2.0** | <https://github.com/erikkaashoek/Comskip/tree/a140b6ac8bc8f596729e9052819affc779c3b377> (archive SHA-256 `5563d65c0cc5f76883e26b9e460348b4826cc496d10f8d53b25e7648e47f87c2`). Modification: FFmpeg 9 API compatibility shim, `scripts/comskip-ffmpeg-compat.h` applied by `scripts/patch-comskip-ffmpeg.py` (see `docs/native-media-runtime.md`) |
-| PyAV (`av`) | 19.0.1 | BSD-3-Clause (built against the GPL FFmpeg above) | <https://files.pythonhosted.org/packages/90/bc/a2a40e503250fe5d4174471911828f31658864eb69a8a7cb960c715e17b7/av-19.0.1.tar.gz> (SHA-256 `08674930eaf1af78a3ed8f93d3ba49383323b3a867e84349d9c399e36f7497da`) |
+| PyAV (`av`) | 19.1.0 | BSD-3-Clause (built against the GPL FFmpeg above) | <https://files.pythonhosted.org/packages/63/8f/2fde0455ca6da60fbb9a6f0e0d6b90f969ebd017207ffe83f4b5991513aa/av-19.1.0.tar.gz> (SHA-256 `ad3b5d28670c1fe1ea8d4754f723ed9a05748fc882ff1af41455c9c76e6262b8`) |
 
 FFmpeg configure flags (from `build-native-media.sh`): `--enable-shared
 --disable-static --disable-debug --disable-doc --disable-ffplay --enable-gpl

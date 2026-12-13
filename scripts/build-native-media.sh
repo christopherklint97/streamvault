@@ -61,6 +61,10 @@ pyav)
     /usr/bin/python3 -m venv /opt/build-python
     /opt/build-python/bin/python -m pip install --only-binary=:all: --require-hashes \
         -r /build/media/python-build-requirements.txt
+    # PyAV >= 19.1 compiles its modules on one thread per CPU by default; keep
+    # native source compilation serial like FFmpeg's make -j1.
+    printf '[build_ext]\nparallel = 1\n' > /src/pyav-build.cfg
+    export DIST_EXTRA_CONFIG=/src/pyav-build.cfg
     # Explicit source archive + no build isolation/deps: never a bundled libav wheel.
     nice -n 15 /opt/build-python/bin/python -m pip wheel --no-build-isolation --no-deps \
         --wheel-dir /src/wheels "/src/av-$PYAV_VERSION"
