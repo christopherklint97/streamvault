@@ -55,12 +55,15 @@ export function validateDatabaseFile(file: string): DatabaseValidation {
 }
 
 export function createAtomicBackup(db: InstanceType<typeof Database>, target: string): void {
-  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const dir = path.dirname(target);
+  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  fs.chmodSync(dir, 0o700);
   const temp = `${target}.tmp-${process.pid}-${Date.now()}`;
   const marker = `${target}.complete`;
   const markerTemp = `${marker}.tmp-${process.pid}-${Date.now()}`;
   try {
     db.exec(`VACUUM INTO ${quoteSqlString(temp)}`);
+    fs.chmodSync(temp, 0o600);
     const validation = validateDatabaseFile(temp);
     if (!validation.ok) throw new Error(`Backup validation failed: ${validation.error}`);
     fs.renameSync(temp, target);
