@@ -60,6 +60,20 @@ test('atomic backups replace the same-day file only after a valid backup is read
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('backups are written with owner-only permissions', () => {
+  const dir = tempDir();
+  const target = path.join(dir, 'backups', 'backup.db');
+  const db = createDb(path.join(dir, 'source.db'), 'private');
+
+  createAtomicBackup(db, target);
+  assert.equal(fs.statSync(target).mode & 0o777, 0o600);
+  assert.equal(fs.statSync(`${target}.complete`).mode & 0o777, 0o600);
+  assert.equal(fs.statSync(path.dirname(target)).mode & 0o777, 0o700);
+
+  db.close();
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('a failed backup does not destroy the previous valid backup', () => {
   const dir = tempDir();
   const source = path.join(dir, 'source.db');
